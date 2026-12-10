@@ -157,7 +157,10 @@ export default function ProjectsShowcase() {
                       <h3 className="text-xl font-display font-bold text-white group-hover:text-teal-400 transition-colors flex items-center gap-2">
                         {project.title}
                         {isAIProject && (
-                          <Sparkles className="w-3.5 h-3.5 text-amber-400" title="AI Assisted" />
+                          <Sparkles
+                            className="w-3.5 h-3.5 text-amber-400"
+                            aria-label="AI Assisted"
+                          />
                         )}
                       </h3>
 

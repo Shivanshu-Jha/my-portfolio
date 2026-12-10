@@ -53,6 +53,20 @@ export const skillsData: SkillCategory[] = [
 ];
 
 export const projectsData: Project[] = [
+
+  {
+    title: "Support Desk",
+    category: "Full-Stack AI",
+    technologies: ["Next.js", "MongoDB", "Tailwind CSS", "Gemini AI", "Zod", "TypeScript",],
+    description: [
+      "Built a full-stack support ticket and triage portal that turns raw user requests into ready-to-edit Gemini AI replies without slowing down or breaking ticket intake. Incoming payloads are checked at runtime with Zod, stored in MongoDB through a cached Mongoose connection (global.mongoose), and paired with a fallback model loop so rate limits (429) or 5xx hiccups degrade cleanly instead of dropping tickets.",
+    ],
+    links: {
+      github: "https://github.com/Shivanshu-Jha/Support-Desk",
+      live: "https://support-desk-portal-sage.vercel.app",
+    },
+    highlighted: true,
+  },
   {
     title: "Imaginify",
     category: "Full-Stack AI",
