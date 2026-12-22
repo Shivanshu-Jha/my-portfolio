@@ -59,11 +59,30 @@ export const projectsData: Project[] = [
     category: "Full-Stack AI",
     technologies: ["Next.js", "MongoDB", "Tailwind CSS", "Gemini AI", "Zod", "TypeScript",],
     description: [
-      "Built a full-stack support ticket and triage portal that turns raw user requests into ready-to-edit Gemini AI replies without slowing down or breaking ticket intake. Incoming payloads are checked at runtime with Zod, stored in MongoDB through a cached Mongoose connection (global.mongoose), and paired with a fallback model loop so rate limits (429) or 5xx hiccups degrade cleanly instead of dropping tickets.",
+      "Built a 2-role ticket and triage portal in Next.js 16 (App Router) and TypeScript with live filtering, sorting, and singleton Mongoose connection caching (global.mongoose) to prevent serverless connection exhaustion.",
+      "Enforced runtime Zod validation at API ingress and persisted tickets across REST endpoints without exposing raw database errors.",
+      "Decoupled ticket intake from Google Gemini drafting using non-blocking fallback states and a multi-model retry cascade (429/5xx) so upstream quota or model outages do not block submissions.",
+      "Updated ticket edits and triage status transitions with immediate UI state handling to avoid redundant post-mutation refetch loops.",
     ],
     links: {
       github: "https://github.com/Shivanshu-Jha/Support-Desk",
       live: "https://support-desk-portal-sage.vercel.app",
+    },
+    highlighted: true,
+  },
+  {
+    title: "Addon Events",
+    category: "Full-Stack",
+    technologies: ["Next.js", "MongoDB", "Tailwind CSS", "Brevo SMTP", "Zod", "TypeScript",],
+    description: [
+      "Built a multi-tenant event and registration platform with JWT cookie auth, bcryptjs, and org-scoped ownership across dashboards and /event/[slug] pages.",
+      "Engineered customizable landing-page builders, dynamic registration forms, and free ticket tiers backed by Next.js 16 cacheComponents: true and <Suspense> boundaries.",
+      "Prevented concurrent overbooking with atomic findOneAndUpdate and $inc seat reservations across ticket tiers and maxCapacity, including rollback handling on save failure.",
+      "Decoupled Brevo SMTP confirmation emails (with dev console fallback) from booking commits and added formula-safe CSV roster exports."
+    ],
+    links: {
+      github: "https://github.com/Shivanshu-Jha/Event-Platform",
+      live: "https://event-platform-peach-beta.vercel.app",
     },
     highlighted: true,
   },
@@ -98,7 +117,7 @@ export const projectsData: Project[] = [
       github: "https://github.com/Shivanshu-Jha/prepwise_ai_mock_interview",
       live: "https://prepwise-ai-mock-interview-one.vercel.app/sign-in",
     },
-    highlighted: true,
+    highlighted: false,
   },
   {
     title: "PingUp",
